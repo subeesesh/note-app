@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="fw-bold">{{ note.title }}</h2>
+        <small class="text-muted">
+          Created: {{ note.created_at.strftime('%d %b %Y, %I:%M %p') }}
+          &nbsp;|&nbsp;
+          Updated: {{ note.updated_at.strftime('%d %b %Y, %I:%M %p') }}
+        </small>
+        <hr>
+        <p style="white-space: pre-wrap; line-height: 1.8;">{{ note.content }}</p>
+      </div>
+      <div class="card-footer bg-white">
+        <a href="/edit/{{ note.id }}" class="btn btn-warning">Edit</a>
+        <form action="/delete/{{ note.id }}" method="post" style="display:inline"
+              onsubmit="return confirm('Delete this note?')">
+          <button class="btn btn-danger">Delete</button>
+        </form>
+        <a href="/" class="btn btn-outline-secondary ms-2">Back</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
